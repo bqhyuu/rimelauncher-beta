@@ -1,0 +1,89 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RimeLauncher",
+  "version": "0.2.2-beta",
+  "identifier": "com.snowylauncher.client",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "title": "RimeLauncher",
+        "width": 1180,
+        "height": 670,
+        "minWidth": 980,
+        "minHeight": 600,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "resizable": true,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost https://asset.localhost data: blob: https://cdn.modrinth.com https://cdn-raw.modrinth.com https://laby.net https://texture.laby.net https://textures.minecraft.net; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "publisher": "bqhyuu (snowy.tsuki)",
+    "category": "Game",
+    "copyright": "© 2026 bqhyuu (snowy.tsuki)",
+    "shortDescription": "Minecraft launcher for every version and loader",
+    "longDescription": "RimeLauncher is a Minecraft launcher for every version and every loader (Vanilla, Fabric, Quilt, Forge, NeoForge) with offline accounts on Linux, Windows and macOS. Not affiliated with Mojang or Microsoft.",
+    "macOS": {
+      "minimumSystemVersion": "10.15",
+      "bundleVersion": "0.2.0"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": true,
+        "languages": [
+          "English",
+          "Vietnamese",
+          "Japanese",
+          "Korean",
+          "SimpChinese",
+          "TradChinese",
+          "Spanish",
+          "French",
+          "German",
+          "Russian",
+          "PortugueseBR",
+          "Indonesian",
+          "Thai",
+          "Turkish",
+          "Polish",
+          "Italian",
+          "Dutch",
+          "Ukrainian",
+          "Swedish"
+        ]
+      }
+    },
+    "linux": {
+      "deb": {
+        "section": "games"
+      },
+      "rpm": {
+        "release": "1"
+      }
+    }
+  }
+}

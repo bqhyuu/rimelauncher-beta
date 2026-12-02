@@ -1,0 +1,23 @@
+# Maintainer: bqhyuu <bqhyuu@users.noreply.github.com>
+# Note: CI stamps the exact release sha256sums into the published PKGBUILD.
+pkgname=rimelauncher-bin
+pkgver=0.2.0_beta
+_ver=0.2.0-beta
+pkgrel=1
+pkgdesc="Minecraft launcher supporting Vanilla, Fabric, Quilt, Forge, and NeoForge"
+arch=('x86_64')
+url="https://rimelauncher.vercel.app"
+license=('custom')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'hicolor-icon-theme')
+provides=('rimelauncher')
+conflicts=('rimelauncher')
+source=("https://rimelauncher.vercel.app/downloads/RimeLauncher-linux.tar.gz")
+# Replace with the SHA-256 from SHA256SUMS.txt when building outside CI
+sha256sums=('REPLACE_WITH_RELEASE_SHA256')
+
+package() {
+  cd "${srcdir}/RimeLauncher_${_ver}_linux_x86_64"
+  install -Dm755 rimelauncher "${pkgdir}/usr/bin/rimelauncher"
+  install -Dm644 rimelauncher.desktop "${pkgdir}/usr/share/applications/rimelauncher.desktop"
+  install -Dm644 rimelauncher.png "${pkgdir}/usr/share/icons/hicolor/128x128/apps/rimelauncher.png"
+}

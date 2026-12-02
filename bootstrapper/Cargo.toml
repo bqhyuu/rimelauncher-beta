@@ -1,0 +1,13 @@
+[package]
+name = "rimelauncher-bootstrap"
+version = "0.2.0-beta"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+description = "Lightweight online bootstrapper for RimeLauncher"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

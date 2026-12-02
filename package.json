@@ -1,0 +1,30 @@
+{
+  "name": "rimelauncher",
+  "private": true,
+  "version": "0.2.2-beta",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node tests/markdown.test.mjs && node tests/motd.test.mjs && node tests/i18n.test.mjs && node tests/security-ui.test.mjs",
+    "tauri": "tauri",
+    "build:linux": "tauri build --bundles deb,rpm,appimage",
+    "build:deb": "tauri build --bundles deb",
+    "build:rpm": "tauri build --bundles rpm",
+    "build:appimage": "tauri build --bundles appimage",
+    "build:exe": "tauri build --bundles nsis",
+    "build:exe:cross": "tauri build --bundles nsis --target x86_64-pc-windows-gnu",
+    "build:dmg": "tauri build --bundles dmg",
+    "build:dmg:universal": "tauri build --target universal-apple-darwin --bundles dmg"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "javascript-obfuscator": "^5.10.1",
+    "typescript": "^5",
+    "vite": "^6"
+  }
+}

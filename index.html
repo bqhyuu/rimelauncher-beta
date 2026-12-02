@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RimeLauncher</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="stylesheet" href="/src/styles/fonts.css">
+<link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+<div class="window app-booting" id="appWindow">
+  <div class="mc-bg" aria-hidden="true"></div>
+  <div class="titlebar" data-tauri-drag-region>
+    <div class="brandmark" data-tauri-drag-region>
+      <img src="/logo.png" alt="">
+    </div>
+    <span class="brandname" data-tauri-drag-region>Rime<b>Launcher</b></span>
+    <div class="win-controls">
+      <button id="winMin" aria-label="Minimize" data-i18n-aria="win_min"><span data-icon="minimize" data-icon-size="12"></span></button>
+      <button id="winMax" aria-label="Maximize" data-i18n-aria="win_max"><span data-icon="maximize" data-icon-size="12"></span></button>
+      <button class="close" id="winClose" aria-label="Close" data-i18n-aria="win_close"><span data-icon="close" data-icon-size="12"></span></button>
+    </div>
+  </div>
+  <div class="shell">
+    <aside class="sidebar">
+      <nav class="nav" id="nav">
+        <button class="active" data-page="home" style="--i:0" data-i18n="nav_home"><span data-icon="home" data-icon-size="16"></span><span class="nav-tx">Home</span></button>
+        <button data-page="versions" style="--i:1" data-i18n="nav_versions"><span data-icon="layers" data-icon-size="16"></span><span class="nav-tx">Versions</span></button>
+        <button data-page="servers" style="--i:2" data-i18n="nav_servers"><span data-icon="servers" data-icon-size="16"></span><span class="nav-tx">Servers</span></button>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button data-page="discover" style="--i:3" data-i18n="nav_discover"><span data-icon="compass" data-icon-size="16"></span><span class="nav-tx">Browse</span></button>
+        <button data-page="library" style="--i:4" data-i18n="nav_library"><span data-icon="cube" data-icon-size="16"></span><span class="nav-tx">Library</span></button>
+        <button data-page="wardrobe" style="--i:5" data-i18n="nav_wardrobe"><span data-icon="shirt" data-icon-size="16"></span><span class="nav-tx">Skin</span></button>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button data-page="account" style="--i:6" data-i18n="nav_account"><span data-icon="user" data-icon-size="16"></span><span class="nav-tx">Account</span></button>
+        <button data-page="settings" style="--i:7" data-i18n="nav_settings"><span data-icon="sliders" data-icon-size="16"></span><span class="nav-tx">Settings</span></button>
+      </nav>
+      <div class="side-foot">
+        <button class="side-join" id="joinDiscord" title="Join Discord" aria-label="Join Discord" data-i18n-title="side_discord" data-i18n-aria="side_discord">
+          <span data-icon="discord-logo" data-icon-size="15"></span>
+          <span data-i18n="side_discord">Join Discord</span>
+        </button>
+        <button class="account" id="accountBtn" title="Manage accounts" data-i18n-title="acc_manage_tip">
+          <span class="ava">
+            <svg width="30" height="30" viewBox="0 0 8 8" shape-rendering="crispEdges">
+              <rect width="8" height="3" fill="#3a2a18"/><rect y="3" width="8" height="5" fill="#b5865f"/>
+              <rect x="1" y="4" width="1" height="1" fill="#fff"/><rect x="2" y="4" width="1" height="1" fill="#4a3fbf"/>
+              <rect x="5" y="4" width="1" height="1" fill="#4a3fbf"/><rect x="6" y="4" width="1" height="1" fill="#fff"/>
+              <rect x="3" y="6" width="2" height="1" fill="#8a6244"/>
+            </svg>
+          </span>
+          <span class="who">
+            <span class="name" id="accName" data-i18n="acc_not_logged">Not signed in</span>
+            <span class="badge" id="accBadge" data-i18n="label_offline">Offline</span>
+          </span>
+        </button>
+        <div class="side-mini">
+          <button class="side-donate" data-donate title="Support the author" aria-label="Donate" data-i18n-title="side_donate_tip" data-i18n-aria="side_donate">
+            <span data-icon="heartSolid" data-icon-size="14"></span>
+            <span data-i18n="side_donate">Donate</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <section class="page active" id="page-home">
+        <div class="home-wrap">
+          <header class="page-head home-head">
+            <div class="ph-text">
+              <h2 data-i18n="home_title">Welcome back</h2>
+              <p data-i18n="home_sub">Pick a platform and version, then jump straight into Minecraft</p>
+            </div>
+            <button type="button" class="hero-chip" id="heroAccChip" title="Switch account" data-i18n-title="home_switch_acc_tip">
+              <span class="hero-chip-head" id="heroAccHead">
+                <svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges">
+                  <rect width="8" height="3" fill="#3a2a18"/><rect y="3" width="8" height="5" fill="#b5865f"/>
+                  <rect x="1" y="4" width="1" height="1" fill="#fff"/><rect x="2" y="4" width="1" height="1" fill="#4a3fbf"/>
+                  <rect x="5" y="4" width="1" height="1" fill="#4a3fbf"/><rect x="6" y="4" width="1" height="1" fill="#fff"/>
+                  <rect x="3" y="6" width="2" height="1" fill="#8a6244"/>
+                </svg>
+              </span>
+              <span id="heroAccName" data-i18n="acc_not_logged">Not signed in</span>
+            </button>
+          </header>
+
+          <div class="home-launch">
+            <div class="home-launch-head">
+              <img class="home-logo" src="/logo.png" alt="RimeLauncher">
+              <div class="home-launch-name">
+                <div class="hero-brand-row">
+                  <span class="hero-brand">Rime<b>Launcher</b></span>
+                  <span class="hero-state off" id="heroState"><i aria-hidden="true"></i><span id="heroStateLabel" data-i18n="state_not_installed">Not installed</span></span>
+                </div>
+                <div class="hero-title-row">
+                  <img class="hero-loader-ico" id="heroLoaderIco" src="/loaders/vanilla.png" alt="">
+                  <h1 class="hero-title" id="heroTitle" data-i18n="hero_no_version">No version selected</h1>
+                </div>
+              </div>
+              <div class="home-launch-play">
+                <button class="btn-play" id="btnPlay">
+                  <span class="btn-play-fill" id="btnPlayFill" aria-hidden="true"></span>
+                  <span class="btn-play-tx" id="btnPlayLabel" data-i18n="btn_play">PLAY</span>
+                </button>
+                <div class="hero-hint" id="heroHint" data-i18n="hint_pick">Pick a platform and version</div>
+              </div>
+            </div>
+
+            <div class="hero-fields">
+              <div class="hero-field">
+                <label class="hero-label" data-i18n="hero_loader">Platform</label>
+                <div class="q-loaders" id="qLoaders">
+                  <button class="q-lbtn sel" data-loader="vanilla"><img src="/loaders/vanilla.png" alt="">Vanilla</button>
+                  <button class="q-lbtn" data-loader="fabric"><img src="/loaders/fabric.png" alt="">Fabric</button>
+                  <button class="q-lbtn" data-loader="quilt"><img src="/loaders/quilt.png" alt="">Quilt</button>
+                  <button class="q-lbtn" data-loader="forge"><img src="/loaders/forge-mark.svg" alt="">Forge</button>
+                  <button class="q-lbtn" data-loader="neoforge"><img src="/loaders/neoforge.ico" alt="">NeoForge</button>
+                </div>
+              </div>
+              <div class="hero-field">
+                <label class="hero-label" data-i18n="hero_mc_version">Minecraft version</label>
+                <div class="dropdown q-ver-dd">
+                  <button class="sel-btn" id="qVerBtn" aria-haspopup="listbox">
+                    <span class="q-ver-main">
+                      <img class="q-ver-ico" id="qVerIco" src="/loaders/vanilla.png" alt="">
+                      <span id="qVerLabel">Pick a version</span>
+                    </span>
+                    <span class="q-ver-meta" id="qVerMeta"></span>
+                    <span class="chev" data-icon="chevronDown" data-icon-size="13"></span>
+                  </button>
+                  <div class="menu down" id="qVerMenu" role="listbox">
+                    <div class="dd-head">
+                      <span data-i18n="hero_mc_version">Minecraft version</span>
+                      <span class="dd-count"><b id="qVerCount">0</b> <span data-i18n="label_releases_unit">releases</span></span>
+                    </div>
+                    <div class="menu-list" id="qVerList"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-field" id="qBuildField" hidden>
+                <label class="hero-label" data-i18n="hero_installer">Loader version</label>
+                <div class="dropdown q-build-dd">
+                  <button class="sel-btn" id="qBuildBtn" aria-haspopup="listbox">
+                    <span class="q-ver-main">
+                      <img class="q-ver-ico" id="qBuildIco" src="/loaders/fabric.png" alt="">
+                      <span id="qBuildLabel">-</span>
+                    </span>
+                    <span class="q-ver-meta" id="qBuildMeta"></span>
+                    <span class="chev" data-icon="chevronDown" data-icon-size="13"></span>
+                  </button>
+                  <div class="menu down" id="qBuildMenu" role="listbox">
+                    <div class="dd-head">
+                      <span id="qBuildHead">Loader version</span>
+                    </div>
+                    <div class="menu-list" id="qBuildList"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-deck-foot">
+              <div class="home-profiles-inline">
+                <div class="home-profiles-bar">
+                  <span class="home-card-title"><span data-icon="layers" data-icon-size="13"></span><span data-i18n="home_profiles">Installed versions</span></span>
+                  <button type="button" class="home-card-link" id="homeManageVers" data-i18n="home_manage">Manage</button>
+                </div>
+                <div class="home-profiles-strip" id="homeProfiles"></div>
+              </div>
+              <div class="home-meta-strip">
+                <span class="home-meta-pill"><span data-icon="layers" data-icon-size="13"></span><b id="statVersions">0</b> <span data-i18n="versions_installed">installed</span></span>
+                <span class="home-meta-pill"><span data-icon="cube" data-icon-size="13"></span><b id="statMods">0</b> <span data-i18n="home_mods_packs">mods &amp; packs</span></span>
+                <button type="button" class="home-meta-pill home-fps-pill" id="homeLivePerf" title="RimeBridge FPS">
+                  <span class="home-live-dot idle" id="homeLiveDot" aria-hidden="true"></span>
+                  <b id="hlFps">-</b>
+                  <span data-i18n="bridge_m_fps">FPS</span>
+                </button>
+                <span class="home-meta-pill" hidden><b id="statAccounts">0</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-lower">
+            <div class="home-card home-fav-card">
+              <div class="home-card-head">
+                <span class="home-card-title"><span data-icon="servers" data-icon-size="14"></span><span data-i18n="home_recent_servers">Recent servers</span></span>
+                <div class="home-card-head-r">
+                  <button type="button" class="home-card-ico" id="homeSrvAdd" title="Add server" aria-label="Add server" data-i18n-title="srv_add" data-i18n-aria="srv_add"><span data-icon="plus" data-icon-size="13"></span></button>
+                  <button type="button" class="home-card-link" id="homeAllServers" data-i18n="home_all_servers">All servers</button>
+                </div>
+              </div>
+              <div class="home-fav-list" id="homeFavServers"></div>
+            </div>
+
+            <div class="home-card home-lib-card">
+              <div class="home-card-head">
+                <span class="home-card-title"><span data-icon="cube" data-icon-size="14"></span><span data-i18n="nav_library">Library</span></span>
+              </div>
+              <div class="home-quick">
+                <button type="button" class="quick-card" data-tab="mods" id="qcMods">
+                  <span class="quick-ico"><span data-icon="cube" data-icon-size="17"></span></span>
+                  <span class="quick-txt"><b data-i18n="tab_mods">Mods</b><small data-i18n="qc_mods_d">Jars loaded by mod loaders</small></span>
+                  <span class="quick-count" id="qcCountMods">0</span>
+                </button>
+                <button type="button" class="quick-card" data-tab="rp" id="qcRp">
+                  <span class="quick-ico"><span data-icon="package" data-icon-size="17"></span></span>
+                  <span class="quick-txt"><b data-i18n="tab_rp">Resourcepacks</b><small data-i18n="qc_rp_d">Zip packs - enable in-game</small></span>
+                  <span class="quick-count" id="qcCountRp">0</span>
+                </button>
+                <button type="button" class="quick-card" data-tab="shaders" id="qcSh">
+                  <span class="quick-ico"><span data-icon="sparkle" data-icon-size="17"></span></span>
+                  <span class="quick-txt"><b data-i18n="tab_shaders">Shaders</b><small data-i18n="qc_sh_d">Shader packs for fancy graphics</small></span>
+                  <span class="quick-count" id="qcCountSh">0</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="page-versions">
+        <header class="page-head">
+          <div class="ph-text">
+            <h2 data-i18n="versions_title">Versions</h2>
+            <p data-i18n="versions_sub">Official Mojang manifest · pick a loader when installing</p>
+          </div>
+          <span class="count-pill"><b id="vInstCount">0</b> <span data-i18n="versions_installed">installed</span></span>
+        </header>
+        <div class="toolbar">
+          <div class="search">
+            <span data-icon="search" data-icon-size="15"></span>
+            <input id="verSearch" type="text" placeholder="Search versions…" aria-label="Search versions" data-i18n="versions_search">
+          </div>
+          <div class="lib2-pills" id="verTypePills" role="group" aria-label="Version type">
+            <button class="lib2-filter on" data-vtype="release" data-i18n="ver_releases">Releases</button>
+            <button class="lib2-filter" data-vtype="installed" data-i18n="ver_installed_tab">Installed</button>
+            <button class="lib2-filter" data-vtype="snapshot" data-i18n="ver_snapshots">Snapshots</button>
+            <button class="lib2-filter" data-vtype="old" data-i18n="ver_old">Old</button>
+          </div>
+        </div>
+        <div class="vlist" id="verList"></div>
+      </section>
+      <section class="page" id="page-discover">
+        <div class="lib-clean">
+          <header class="lc-header">
+            <div class="lc-tabs" id="discTabs" role="tablist">
+              <button class="lc-tab active" data-dtab="mod" role="tab" aria-selected="true" data-i18n="tab_mods">Mods</button>
+              <button class="lc-tab" data-dtab="resourcepack" role="tab" aria-selected="false" data-i18n="tab_rp">Resourcepacks</button>
+              <button class="lc-tab" data-dtab="shaderpack" role="tab" aria-selected="false" data-i18n="tab_shaders">Shaders</button>
+            </div>
+            <div class="lc-actions">
+              <div class="dropdown prof-dd" id="discCtxDd">
+                <button type="button" class="prof-tag" id="discCtxBtn" aria-haspopup="listbox" aria-expanded="false">
+                  <img id="discCtxIco" src="/loaders/vanilla.png" alt="">
+                  <b id="discCtxName">Vanilla</b>
+                  <span class="chev" data-icon="chevronDown" data-icon-size="11"></span>
+                </button>
+                <div class="menu down prof-menu" id="discCtxMenu" role="listbox">
+                  <div class="menu-list" id="discCtxList"></div>
+                </div>
+              </div>
+              <button type="button" class="lib2-filter on" id="discMatchVer" title="Filter by active profile Minecraft version" data-i18n-title="disc_match_tip">
+                <span data-icon="checkMini" data-icon-size="13"></span>
+                <span data-i18n="disc_match_ver">Match version</span>
+              </button>
+              <button type="button" class="btn-ghost btn-sm" id="discGoLib">
+                <span data-icon="cube" data-icon-size="14"></span>
+                <span data-i18n="disc_my_lib">My Library</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="disc-notice" id="discNotice" hidden></div>
+
+          <div class="lc-bar">
+            <div class="clean-search">
+              <span data-icon="search" data-icon-size="15"></span>
+              <input id="discSearch" type="text" placeholder="Search mods, packs, shaders…" aria-label="Search catalog" data-i18n="disc_search_ph">
+            </div>
+            <div class="lc-loader-chips disc-cats" id="discCats"></div>
+            <div class="lib2-sortwrap">
+              <button type="button" class="cf-sort" id="discSortBtn" aria-haspopup="listbox" aria-expanded="false">
+                <span data-icon="sort" data-icon-size="13"></span>
+                <span id="discSortLabel" data-i18n="disc_sort_rel">Popular</span>
+                <span class="chev" data-icon="chevronDown" data-icon-size="11"></span>
+              </button>
+              <div class="menu lib2-sortmenu" id="discSortMenu" role="listbox">
+                <div class="menu-list">
+                  <button data-dsort="relevance" class="sel" data-i18n="disc_sort_rel">Popular</button>
+                  <button data-dsort="downloads" data-i18n="disc_sort_dl">Most downloaded</button>
+                  <button data-dsort="updated" data-i18n="disc_sort_upd">Recently updated</button>
+                  <button data-dsort="newest" data-i18n="disc_sort_new">Newest</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="clean-sheet disc-sheet">
+            <div class="clean-list" id="discGrid"></div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="page-wardrobe">
+        <div class="lib-clean ward-clean" id="wardDrop">
+          <header class="lc-header ward-top-header">
+            <div class="lc-tabs" id="wardTabs" role="tablist">
+              <button class="lc-tab active" data-wtab="skins" role="tab" aria-selected="true">
+                <span data-i18n="ward_skins">Skin</span>
+              </button>
+              <button class="lc-tab" data-wtab="capes" role="tab" aria-selected="false">
+                <span data-i18n="ward_capes">Cape</span>
+              </button>
+              <button class="lc-tab" data-wtab="saved" role="tab" aria-selected="false">
+                <span data-i18n="ward_saved">Saved</span>
+                <small id="wardSavedCount">0</small>
+              </button>
+            </div>
+            <div class="lc-actions">
+              <div class="dropdown prof-dd" id="wardAccDd">
+                <button type="button" class="prof-tag ward-acc-pill" id="wardAccBtn" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="ward-acc-mini" id="wardAccMini"></span>
+                  <b id="wardAccName" data-i18n="acc_not_logged">Not signed in</b>
+                  <span class="chev" data-icon="chevronDown" data-icon-size="11"></span>
+                </button>
+                <div class="menu down prof-menu" id="wardAccMenu" role="listbox">
+                  <div class="menu-list" id="wardAccList"></div>
+                </div>
+              </div>
+              <button type="button" class="btn-aurora" id="wardUploadActive">
+                <span data-icon="upload" data-icon-size="14"></span>
+                <span data-i18n="ward_upload">Upload PNG</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="ward-layout">
+            <aside class="ward-stage-col">
+              <div class="ward-stage-card">
+                <div class="ward-canvas-wrap">
+                  <canvas id="wardrobeCanvas" width="300" height="360"></canvas>
+                  <div class="ward-stage-tools">
+                    <button type="button" class="ward-tool-btn active" id="wardViewFront" data-i18n="ward_front">Front</button>
+                    <button type="button" class="ward-tool-btn" id="wardViewBack" data-i18n="ward_back">Back</button>
+                    <button type="button" class="ward-tool-btn active" id="wardWalkToggle" data-i18n="ward_walk">Walk</button>
+                    <button type="button" class="ward-tool-btn active" id="wardAutoRotate" aria-pressed="true" title="Auto-rotate 180°" data-i18n-title="ward_auto_rotate" data-i18n-aria="ward_auto_rotate">180°</button>
+                    <button type="button" class="ward-tool-btn ico-only" id="wardResetView" title="Reset view" data-i18n-title="ward_reset_view" data-i18n-aria="ward_reset_view"><span data-icon="rotate" data-icon-size="13"></span></button>
+                  </div>
+                </div>
+
+                <div class="ward-stage-meta">
+                  <div class="ward-meta-row">
+                    <span data-i18n="ward_model">Arm</span>
+                    <div class="seg" id="wardModelSeg" role="tablist">
+                      <button type="button" class="seg-btn active" data-wmodel="classic" data-i18n="ward_classic">Classic</button>
+                      <button type="button" class="seg-btn" data-wmodel="slim" data-i18n="ward_slim">Slim</button>
+                    </div>
+                  </div>
+                  <div class="ward-equipped-grid">
+                    <div class="ward-eq-box">
+                      <span data-i18n="label_skin">Skin</span>
+                      <b id="wardEqSkin">Steve</b>
+                      <button type="button" class="ward-eq-rm" id="wardRmSkin" hidden title="Reset skin" data-i18n-title="ward_rm_skin_tip">×</button>
+                    </div>
+                    <div class="ward-eq-box">
+                      <span data-i18n="label_cape">Cape</span>
+                      <b id="wardEqCape">-</b>
+                      <button type="button" class="ward-eq-rm" id="wardRmCape" hidden title="Remove cape" data-i18n-title="ward_rm_cape_tip">×</button>
+                    </div>
+                  </div>
+                  <div class="ward-sync-bar">
+                    <div class="ward-sync-row">
+                      <span data-i18n="bridge_skin_sync">Offline server community sync</span>
+                      <button type="button" class="toggle on" id="wardP2pSyncToggle" role="switch" aria-checked="true" data-i18n-aria="bridge_skin_sync"></button>
+                    </div>
+                    <div class="ward-hot-pill" id="wardHotReloadPill" hidden>
+                      <i aria-hidden="true"></i>
+                      <span data-i18n="bridge_hot_live">Live in-game hot-reload active</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <div class="ward-catalog-col">
+              <div class="ward-search-row">
+                <div class="clean-search ward-search">
+                  <span data-icon="search" data-icon-size="15"></span>
+                  <input id="wardSearch" type="text" placeholder="Search skins &amp; capes (knight, anime, winter…)" aria-label="Search skins &amp; capes" data-i18n="ward_search_ph">
+                </div>
+                <button type="button" class="btn-ghost btn-sm" id="wardSearchBtn" title="Search skins &amp; capes" data-i18n-title="ward_search_tip">
+                  <span data-icon="search" data-icon-size="14"></span>
+                  <span data-i18n="ward_search_btn">Search</span>
+                </button>
+              </div>
+
+              <div class="ward-cats" id="wardCatChips"></div>
+
+              <div class="ward-grid-wrap" id="wardGridWrap">
+                <div class="ward-grid" id="wardGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="page-servers">
+        <header class="page-head">
+          <div class="ph-text">
+            <h2 data-i18n="srv_title">Servers</h2>
+            <p data-i18n="srv_sub">Ping via Server List Ping · see MOTD &amp; player count · join directly without opening the game first</p>
+          </div>
+          <div class="srv-head-actions">
+            <span class="count-pill"><b id="srvOnlineCount">0</b> <span data-i18n="srv_online">online</span></span>
+            <button class="btn-ghost btn-sm" id="srvRefreshAll" data-i18n="srv_refresh">Refresh all</button>
+            <button class="btn-primary btn-sm" id="srvAddBtn" data-i18n="srv_add">Add server</button>
+          </div>
+        </header>
+        <div class="toolbar">
+          <div class="search">
+            <span data-icon="search" data-icon-size="15"></span>
+            <input id="srvSearch" type="text" placeholder="Search servers…" aria-label="Search servers" data-i18n="srv_search">
+          </div>
+          <div class="dropdown srv-sort-dd">
+            <button class="sel-btn" id="srvSortBtn" aria-haspopup="listbox">
+              <span id="srvSortLabel" data-i18n="srv_sort_fav">Favorites first</span>
+              <span class="chev" data-icon="chevronDown" data-icon-size="13"></span>
+            </button>
+            <div class="menu down" id="srvSortMenu" role="listbox">
+              <div class="menu-list" id="srvSortList">
+                <button data-sort="favorite" class="sel" aria-selected="true"><span data-i18n="srv_sort_fav">Favorites first</span><span class="dd-check" data-icon="checkMini" data-icon-size="13"></span></button>
+                <button data-sort="name" aria-selected="false"><span data-i18n="srv_sort_name">Name</span></button>
+                <button data-sort="players" aria-selected="false"><span data-i18n="srv_sort_players">Players</span></button>
+                <button data-sort="ping" aria-selected="false"><span data-i18n="srv_sort_ping">Ping</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="srv-list" id="srvList"></div>
+      </section>
+      <section class="page" id="page-library">
+        <div class="lib-clean">
+          <header class="lc-header">
+            <div class="lc-tabs" role="tablist">
+              <button class="lc-tab active" data-tab="mods" role="tab" aria-selected="true">
+                <span data-i18n="tab_mods">Mods</span>
+                <small id="tabCountMods">0</small>
+              </button>
+              <button class="lc-tab" data-tab="rp" role="tab" aria-selected="false">
+                <span data-i18n="tab_rp">Resourcepacks</span>
+                <small id="tabCountRp">0</small>
+              </button>
+              <button class="lc-tab" data-tab="shaders" role="tab" aria-selected="false">
+                <span data-i18n="tab_shaders">Shaders</span>
+                <small id="tabCountShaders">0</small>
+              </button>
+            </div>
+            <div class="lc-actions">
+              <div class="dropdown prof-dd" id="libCtxDd">
+                <button type="button" class="prof-tag" id="libCtxBtn" aria-haspopup="listbox" aria-expanded="false">
+                  <img id="libCtxIco" src="/loaders/vanilla.png" alt="">
+                  <b id="libCtxName">Vanilla</b>
+                  <span class="chev" data-icon="chevronDown" data-icon-size="11"></span>
+                </button>
+                <div class="menu down prof-menu" id="libCtxMenu" role="listbox">
+                  <div class="menu-list" id="libCtxList"></div>
+                </div>
+              </div>
+              <button type="button" class="icon-ghost" id="libOpenDir" title="Open folder" aria-label="Open folder" data-i18n-title="lib_open_dir" data-i18n-aria="lib_open_dir">
+                <span data-icon="folder" data-icon-size="15"></span>
+              </button>
+              <div class="dropdown lib2-more">
+                <button type="button" class="icon-ghost" id="libMoreBtn" aria-haspopup="menu" aria-expanded="false" title="More" data-i18n-title="btn_more" data-i18n-aria="btn_more">
+                  <span data-icon="ellipsis" data-icon-size="15"></span>
+                </button>
+                <div class="menu down" id="libMoreMenu" role="menu">
+                  <div class="menu-list">
+                    <button data-act="enableAll"><span data-icon="check" data-icon-size="14"></span><span data-i18n="lib_enable_all">Enable all</span></button>
+                    <button data-act="disableAll"><span data-icon="power" data-icon-size="14"></span><span data-i18n="lib_disable_all">Disable all</span></button>
+                    <button data-act="export"><span data-icon="package" data-icon-size="14"></span><span data-i18n="lib_export">Export .zip</span></button>
+                    <button data-act="rescan"><span data-icon="refresh" data-icon-size="14"></span><span data-i18n="lib_rescan">Rescan metadata</span></button>
+                    <button data-act="dedupe"><span data-icon="trash" data-icon-size="14"></span><span data-i18n="lib_dedupe">Clean duplicates</span></button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-aurora" id="libImport">
+                <span data-icon="plus" data-icon-size="15"></span>
+                <span data-i18n="lib_import">Add files</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="lc-bar">
+            <div class="clean-search">
+              <span data-icon="search" data-icon-size="15"></span>
+              <input id="libSearch" type="text" placeholder="Search mods, authors…" aria-label="Search library" data-i18n="lib_search_ph">
+            </div>
+            <div class="lc-loader-chips" id="libLoaderChips" hidden></div>
+            <div class="clean-filters" id="libFilterPills" role="group" aria-label="Filter">
+              <button type="button" class="cf-item on" data-filter="all">
+                <span data-i18n="lib_f_all">All</span><i>·</i><b id="fAll">0</b>
+              </button>
+              <button type="button" class="cf-item" data-filter="enabled">
+                <span data-i18n="lib_f_on">Enabled</span><i>·</i><b id="fOn">0</b>
+              </button>
+              <button type="button" class="cf-item" data-filter="disabled">
+                <span data-i18n="lib_f_off">Disabled</span><i>·</i><b id="fOff">0</b>
+              </button>
+              <button type="button" class="cf-item warn" id="libWarnPill" data-filter="missing" hidden>
+                <span data-icon="warning" data-icon-size="13"></span>
+                <span data-i18n="lib_f_miss">Attention</span><i>·</i><b id="fMiss">0</b>
+              </button>
+              <div class="lib2-sortwrap">
+                <button type="button" class="cf-sort" id="libSortBtn" aria-haspopup="listbox" aria-expanded="false">
+                  <span data-icon="sort" data-icon-size="13"></span>
+                  <span id="libSortLabel" data-i18n="srv_sort_name">Name</span>
+                  <span class="chev" data-icon="chevronDown" data-icon-size="11"></span>
+                </button>
+                <div class="menu lib2-sortmenu" id="libSortMenu" role="listbox">
+                  <div class="menu-list">
+                    <button data-sort="name" class="sel" data-i18n="srv_sort_name">Name</button>
+                    <button data-sort="mcver" data-i18n="lib_sort_ver">MC Version</button>
+                    <button data-sort="size" data-i18n="lib_sort_size">Size</button>
+                    <button data-sort="recent" data-i18n="lib_sort_recent">Recent</button>
+                    <button data-sort="loader" data-i18n="lib_loader">Loader</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lib2-dropwrap" id="libDrop">
+            <div class="clean-sheet">
+              <div class="clean-list" id="libGrid"></div>
+            </div>
+            <div class="lib2-drop">
+              <span data-icon="download" data-icon-size="30"></span>
+              <b data-i18n="lib_drop_hint">Drag &amp; drop .jar or .zip files anywhere to install</b>
+              <span data-i18n="lib_drop_multi">Multiple files supported</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="page-settings">
+        <header class="page-head st-head">
+          <div class="ph-text">
+            <h2 data-i18n="settings_title">Settings</h2>
+            <p data-i18n="settings_sub">Appearance, memory and window behaviour - saved as you change it.</p>
+          </div>
+          <div class="st-readout" aria-live="polite">
+            <span class="st-ro"><b id="roSize">-</b><i>window</i></span>
+            <span class="st-ro"><b id="roAspect">-</b><i>aspect</i></span>
+            <span class="st-ro"><b id="roScale">-</b><i>scale</i></span>
+          </div>
+        </header>
+
+        <nav class="st-tabs" id="setNav" aria-label="Settings sections">
+          <button class="active" data-sec="look"><span data-icon="sparkle" data-icon-size="14"></span><span data-i18n="set_tab_look">Appearance</span></button>
+          <button data-sec="perf"><span data-icon="chip" data-icon-size="14"></span><span data-i18n="perf_level_perf">Performance</span></button>
+          <button data-sec="gameplay"><span data-icon="sliders" data-icon-size="14"></span><span data-i18n="set_tab_game">Game</span></button>
+          <button data-sec="minecraft"><span data-icon="cube" data-icon-size="14"></span><span data-i18n="set_tab_mc">Minecraft</span></button>
+          <button data-sec="memory"><span data-icon="terminal" data-icon-size="14"></span><span data-i18n="set_tab_mem">Java &amp; RAM</span></button>
+          <button data-sec="about"><span data-icon="snowflake" data-icon-size="14"></span><span data-i18n="set_tab_about">About</span></button>
+        </nav>
+
+        <div class="st-panes">
+          <div class="set-pane active" data-pane="look">
+            <div class="st-stack">
+              <section class="st-card st-wp-card">
+                <div class="st-wp-head">
+                  <div class="st-card-head">
+                    <h3 data-i18n="set_wp_t">Minecraft Backdrop &amp; Wallpapers</h3>
+                    <p data-i18n="set_wp_d">Choose a curated Minecraft scene, upload your own artwork, or use a clean minimal canvas.</p>
+                  </div>
+                  <div class="st-wp-acts">
+                    <button type="button" class="btn-ghost btn-sm" id="wpMinimalBtn" data-i18n="set_wp_minimal">Minimal (No image)</button>
+                    <button type="button" class="btn-primary btn-sm" id="wpUploadBtn">
+                      <span data-icon="image" data-icon-size="14"></span>
+                      <span data-i18n="set_wp_upload">Upload image</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="st-wp-grid" id="wpGrid"></div>
+                <div class="st-wp-sliders">
+                  <label class="st-slider wp"><span data-i18n="set_wp_opacity">Wallpaper visibility</span> <input type="range" class="range" id="bgOpacityRange" min="0" max="100" step="1" value="72"><b id="bgOpacityVal">72%</b></label>
+                  <label class="st-slider wp"><span data-i18n="set_wp_dim">Backdrop dim</span> <input type="range" class="range" id="bgDimRange" min="10" max="90" step="1" value="48"><b id="bgDimVal">48%</b></label>
+                </div>
+              </section>
+
+              <div class="st-grid">
+                <div class="st-col">
+                  <section class="st-card">
+                    <div class="st-card-head">
+                      <h3 data-i18n="set_theme_t">Surface theme</h3>
+                      <p data-i18n="set_theme_d">Ink dark glass or pale Sea light mode.</p>
+                    </div>
+                    <div class="st-mode" id="modePick">
+                      <button class="st-mode-tile dark" data-mode="dark" aria-pressed="true">
+                        <span class="st-mode-prev" aria-hidden="true"><i class="a"></i><i class="b"></i></span>
+                        <span class="st-mode-name" data-i18n="set_mode_ink">Ink</span>
+                      </button>
+                      <button class="st-mode-tile sea" data-mode="sea" aria-pressed="false">
+                        <span class="st-mode-prev" aria-hidden="true"><i class="a"></i><i class="b"></i></span>
+                        <span class="st-mode-name" data-i18n="set_mode_sea">Sea</span>
+                      </button>
+                    </div>
+                    <div class="st-field">
+                      <span data-i18n="set_sidebar_style">Sidebar style</span>
+                      <div class="seg" id="sidebarStyleSeg" role="tablist">
+                        <button type="button" class="seg-btn active" data-sstyle="glass" data-i18n="set_sb_glass">Glass</button>
+                        <button type="button" class="seg-btn" data-sstyle="tint" data-i18n="set_sb_tint">Tint</button>
+                        <button type="button" class="seg-btn" data-sstyle="solid" data-i18n="set_sb_solid">Solid</button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="st-card">
+                    <div class="st-card-head">
+                      <h3 data-i18n="set_atmo_t">Atmosphere</h3>
+                      <p data-i18n="set_atmo_d">Panel frost, corner roundness and ambient glow over the backdrop.</p>
+                    </div>
+                    <label class="st-slider wide"><span data-i18n="set_glass">Glass</span> <input type="range" class="range" id="glassRange" min="0" max="100" step="1" value="58"><b id="glassVal">58%</b></label>
+                    <label class="st-slider wide"><span data-i18n="set_glow">Glow</span> <input type="range" class="range" id="bgGlowRange" min="0" max="100" step="1" value="56"><b id="bgGlowVal">56%</b></label>
+                    <label class="st-slider wide"><span data-i18n="set_radius">Roundness</span> <input type="range" class="range" id="radiusRange" min="6" max="22" step="1" value="14"><b id="radiusVal">14px</b></label>
+                    <label class="st-slider wide"><span data-i18n="set_border">Borders</span> <input type="range" class="range" id="borderRange" min="0" max="100" step="5" value="100"><b id="borderVal">100%</b></label>
+                  </section>
+
+                  <section class="st-card">
+                    <div class="st-card-head">
+                      <h3 data-i18n="set_layout_t">Language, layout &amp; motion</h3>
+                      <p data-i18n="set_layout_d">Interface language, spacing density and animations.</p>
+                    </div>
+                    <div class="st-inline">
+                      <div class="dropdown lang-dd" id="langDd">
+                        <button class="sel-btn lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+                          <span class="lang-btn-cur" id="langBtnCur"></span>
+                          <span class="chev" data-icon="chevronDown" data-icon-size="13"></span>
+                        </button>
+                        <div class="menu up lang-menu" id="langMenu" role="listbox">
+                          <div class="menu-list" id="langList"></div>
+                        </div>
+                      </div>
+                      <div class="seg" id="densitySeg" role="tablist">
+                        <button class="seg-btn active" data-density="comfy" role="tab" aria-selected="true" data-i18n="set_comfy">Comfortable</button>
+                        <button class="seg-btn" data-density="compact" role="tab" aria-selected="false" data-i18n="set_compact">Compact</button>
+                      </div>
+                    </div>
+                    <div class="st-field">
+                      <span data-i18n="set_motion">Animations &amp; motion</span>
+                      <button class="toggle on" id="motionToggle" role="switch" aria-checked="true" aria-label="Motion"></button>
+                    </div>
+                    <div><button class="btn-ghost btn-sm" id="resetAppearance" data-i18n="set_reset_look">Reset appearance</button></div>
+                  </section>
+                </div>
+
+                <div class="st-col">
+                  <section class="st-card">
+                    <div class="st-card-head">
+                      <h3 data-i18n="set_accent_t">Accent colour</h3>
+                      <p data-i18n="set_accent_d">Single colour or two-tone gradient - drag any channel.</p>
+                    </div>
+                    <div class="st-accent-top">
+                      <span class="st-accent-chip wide" id="huePreview"></span>
+                      <span class="st-accent-meta">
+                        <b id="accentHex">#38BDF8</b>
+                        <i id="accentNote">Ice · 60% light</i>
+                      </span>
+                    </div>
+                    <div class="st-inline">
+                      <div class="seg" id="accentModeSeg" role="tablist">
+                        <button class="seg-btn" data-amode="solid" role="tab" aria-selected="false" data-i18n="set_acc_solid">Solid</button>
+                        <button class="seg-btn active" data-amode="gradient" role="tab" aria-selected="true" data-i18n="set_acc_grad">Gradient mix</button>
+                      </div>
+                      <span class="st-inline-item" id="angleWrap"><span data-i18n="set_angle">Angle</span> <b id="angleVal">135°</b></span>
+                    </div>
+                    <input type="range" class="range" id="angleRange" min="0" max="360" step="1" value="135" aria-label="Gradient angle">
+                    <div class="st-color-grid">
+                      <div class="st-color-col">
+                        <div class="st-color-head"><span class="dot" id="c1Dot"></span><b data-i18n="set_primary">Primary</b><code id="c1Hex">#38BDF8</code></div>
+                        <label class="st-slider"><span data-i18n="set_hue">Hue</span> <input type="range" class="range st-hue" id="hueRange" min="0" max="360" step="1" value="198"><b id="hueVal">198°</b></label>
+                        <label class="st-slider"><span data-i18n="set_sat">Sat</span> <input type="range" class="range" id="satRange" min="0" max="100" step="1" value="88"><b id="satVal">88%</b></label>
+                        <label class="st-slider"><span data-i18n="set_light">Light</span> <input type="range" class="range" id="lightRange" min="6" max="98" step="1" value="56"><b id="lightVal">56%</b></label>
+                      </div>
+                      <div class="st-color-col" id="c2Col">
+                        <div class="st-color-head"><span class="dot" id="c2Dot"></span><b data-i18n="set_second">Second</b><code id="c2Hex">#2DD4BF</code></div>
+                        <label class="st-slider"><span data-i18n="set_hue">Hue</span> <input type="range" class="range st-hue2" id="hue2Range" min="0" max="360" step="1" value="174"><b id="hue2Val">174°</b></label>
+                        <label class="st-slider"><span data-i18n="set_sat">Sat</span> <input type="range" class="range" id="sat2Range" min="0" max="100" step="1" value="72"><b id="sat2Val">72%</b></label>
+                        <label class="st-slider"><span data-i18n="set_light">Light</span> <input type="range" class="range" id="light2Range" min="6" max="98" step="1" value="48"><b id="light2Val">48%</b></label>
+                      </div>
+                    </div>
+                    <div class="st-preset-title"><span data-i18n="set_palette">Palette</span> <span data-i18n="set_palette_hint">tap to mix</span></div>
+                    <div class="color-presets" id="colorPresets"></div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-pane" data-pane="perf" id="perfPane" data-perf-view="simple">
+            <div class="st-stack">
+              <section class="st-card">
+                <div class="st-wp-head">
+                  <div class="st-card-head no-border">
+                    <h3 data-i18n="perf_title">Performance auto-tuning</h3>
+                    <p data-i18n="perf_level_perf_desc">Raises FPS via GPU threading &amp; simulation distance and cuts GC stutter - zero change to visual quality.</p>
+                  </div>
+                  <div class="st-wp-acts">
+                    <div class="seg" id="perfViewSeg" role="tablist">
+                      <button type="button" class="seg-btn active" data-pview="simple" data-i18n="perf_view_simple">Simple</button>
+                      <button type="button" class="seg-btn" data-pview="advanced" data-i18n="perf_view_adv">Advanced</button>
+                    </div>
+                    <span class="count-pill perf-mode-pill" id="perfActiveModePill">Auto</span>
+                    <button type="button" class="toggle on" id="perfMasterToggle" role="switch" aria-checked="true" data-i18n-aria="perf_level_perf"></button>
+                    <button type="button" class="btn-ghost btn-sm" id="perfResetAutoBtn" data-i18n="perf_reset_auto">Reset to auto</button>
+                  </div>
+                </div>
+
+                <div class="perf-hint-banner" id="perfSoftwareHint" hidden>
+                  <span data-icon="warning" data-icon-size="14"></span>
+                  <span data-i18n="perf_software_hint">Software OpenGL renderer detected (no working GPU driver). Consider enabling Ultra Performance above.</span>
+                </div>
+
+                <div class="perf-preset-grid" id="perfPresetGrid">
+                  <button type="button" class="perf-preset-card" data-ppreset="zgc">
+                    <div class="perf-preset-top">
+                      <span data-icon="spark" data-icon-size="14"></span>
+                      <b data-i18n="perf_pre_zgc">High-End PC</b>
+                    </div>
+                    <p data-i18n="perf_pre_zgc_d">Sub-millisecond Generational ZGC pauses (Java 21+) for gaming &amp; multi-core PCs with 6 GB+ RAM.</p>
+                  </button>
+
+                  <button type="button" class="perf-preset-card active" data-ppreset="auto">
+                    <div class="perf-preset-top">
+                      <span data-icon="sparkle" data-icon-size="14"></span>
+                      <b data-i18n="perf_pre_auto">Balanced (Recommended)</b>
+                    </div>
+                    <p data-i18n="perf_pre_auto_d">Hardware-matched heap, GC &amp; CPU tuning with 100% original graphics.</p>
+                  </button>
+
+                  <button type="button" class="perf-preset-card" data-ppreset="lowram">
+                    <div class="perf-preset-top">
+                      <span data-icon="chip" data-icon-size="14"></span>
+                      <b data-i18n="perf_pre_lowram">Low-End PC</b>
+                    </div>
+                    <p data-i18n="perf_pre_lowram_d">Lean initial heap, tighter GC, reduced mob/chunk CPU load &amp; minimize on play - keeps Fancy visuals.</p>
+                  </button>
+
+                  <div class="perf-preset-card ultra" id="perfUltraBox">
+                    <div class="perf-preset-head-row">
+                      <div class="perf-ultra-head">
+                        <span data-icon="warning" data-icon-size="13"></span>
+                        <b data-i18n="perf_level_ultra">Ultra Low-End</b>
+                      </div>
+                      <button type="button" class="toggle" id="perfUltraToggle" role="switch" aria-checked="false" data-i18n-aria="perf_level_ultra"></button>
+                    </div>
+                    <p data-i18n="perf_level_ultra_desc">Cuts view distance to 8 chunks and lowers visual detail (Fast leaves &amp; rain, minimal particles, no shadows or clouds) for weak GPUs.</p>
+                    <button type="button" class="btn-ghost btn-sm perf-revert-btn" id="perfUltraRevertBtn" hidden data-i18n="perf_ultra_revert">Revert Ultra changes</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="st-card" id="perfQuickCard">
+                <div class="st-card-head">
+                  <h3 data-i18n="perf_quick_title">Quick Essentials</h3>
+                  <p data-i18n="perf_quick_desc">The everyday controls most players need - no technical knowledge required.</p>
+                </div>
+
+                <div class="perf-quick-grid">
+                  <div class="st-field">
+                    <span data-i18n="set_ram">Allocated</span>
+                    <input type="range" class="range" id="perfRamRange" min="1" max="12" step="0.5" value="4">
+                    <b id="perfRamVal">4 GB</b>
+                    <button type="button" class="btn-ghost btn-sm perf-mini-btn" id="perfRamAutoBtn" data-i18n="set_auto">Auto</button>
+                  </div>
+
+                  <div class="st-field">
+                    <span data-i18n="mc_fps">Max FPS</span>
+                    <input type="range" class="range" id="perfFpsRange" min="30" max="260" step="10" value="260">
+                    <b id="perfFpsVal">∞</b>
+                    <button type="button" class="btn-ghost btn-sm perf-mini-btn" id="perfFpsAutoBtn" data-i18n="set_auto">Auto</button>
+                  </div>
+
+                  <div class="st-field">
+                    <span data-i18n="mc_render">Render distance</span>
+                    <input type="range" class="range" id="perfRenderRange" min="2" max="32" step="1" value="12">
+                    <b id="perfRenderVal">12 chunks</b>
+                  </div>
+
+                  <div class="st-field">
+                    <span data-i18n="perf_on_launch">Launcher while playing</span>
+                    <div class="seg" id="perfOnLaunchSeg">
+                      <button type="button" class="seg-btn active" data-onlaunch="keep" data-i18n="perf_launch_keep">Keep open</button>
+                      <button type="button" class="seg-btn" data-onlaunch="minimize" data-i18n="perf_launch_min">Minimize</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="perf-adv-teaser" id="perfAdvTeaser">
+                <div class="perf-adv-teaser-tx">
+                  <span data-icon="sliders" data-icon-size="15"></span>
+                  <span data-i18n="perf_adv_hint">Want full control over GC, -Xms, GPU drivers, chunk engine, RimeBridge &amp; JVM flags?</span>
+                </div>
+                <button type="button" class="btn-ghost btn-sm" id="perfOpenAdvBtn" data-i18n="perf_adv_open">Open advanced controls</button>
+              </div>
+
+              <div class="st-grid perf-adv-section" id="perfAdvSection">
+                <div class="st-col">
+                  <section class="st-card">
+                    <div class="st-card-head st-card-head-row">
+                      <h3 data-i18n="perf_sect_jvm">JVM, Memory &amp; Launcher Behavior</h3>
+                      <button type="button" class="toggle on" id="perfJvmToggle" role="switch" aria-checked="true" data-i18n-aria="perf_grp_jvm"></button>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_gc_label">Garbage collector</span>
+                      <div class="seg" id="perfGcSeg">
+                        <button type="button" class="seg-btn active" data-gc="g1">G1GC</button>
+                        <button type="button" class="seg-btn" data-gc="zgc">ZGC 21+</button>
+                        <button type="button" class="seg-btn" data-gc="off" data-i18n="perf_gc_off">Default</button>
+                      </div>
+                    </div>
+
+                    <div class="st-field" id="perfGcPauseRow">
+                      <span data-i18n="perf_gc_pause">G1 pause target</span>
+                      <input type="range" class="range" id="perfGcPauseRange" min="20" max="120" step="5" value="50">
+                      <b id="perfGcPauseVal">50 ms</b>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_xms_label">Initial heap (-Xms)</span>
+                      <div class="seg" id="perfXmsSeg">
+                        <button type="button" class="seg-btn active" data-xms="auto" data-i18n="set_auto">Auto</button>
+                        <button type="button" class="seg-btn" data-xms="quarter">25%</button>
+                        <button type="button" class="seg-btn" data-xms="half">50%</button>
+                        <button type="button" class="seg-btn" data-xms="full">100%</button>
+                      </div>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_str_dedup">String deduplication (saves RAM)</span>
+                      <button type="button" class="toggle on" id="perfStrDedupToggle" role="switch" aria-checked="true" data-i18n-aria="perf_str_dedup"></button>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_compact_hdr">Compact object headers (Java 25-26)</span>
+                      <button type="button" class="toggle on" id="perfCompactHdrToggle" role="switch" aria-checked="true" data-i18n-aria="perf_compact_hdr"></button>
+                    </div>
+
+                    <div class="st-field" data-perf-os="not-macos">
+                      <span data-i18n="perf_grp_priority">Lower launcher priority while game runs</span>
+                      <button type="button" class="toggle on" id="perfPrioToggle" role="switch" aria-checked="true" data-i18n-aria="perf_grp_priority"></button>
+                    </div>
+                  </section>
+
+                  <section class="st-card">
+                    <div class="st-card-head">
+                      <h3 data-i18n="perf_sect_gpu">GPU &amp; Driver Controls</h3>
+                    </div>
+
+                    <div class="st-field" data-perf-os="linux">
+                      <span data-i18n="perf_grp_gpu">Linux GPU threading &amp; shader cache</span>
+                      <button type="button" class="toggle on" id="perfGpuToggle" role="switch" aria-checked="true" data-i18n-aria="perf_grp_gpu"></button>
+                    </div>
+
+                    <div class="st-field" data-perf-os="linux" id="perfShaderCacheRow">
+                      <span data-i18n="perf_shader_cache">Shader disk cache</span>
+                      <div class="seg" id="perfCacheSeg">
+                        <button type="button" class="seg-btn" data-scache="1">1 GB</button>
+                        <button type="button" class="seg-btn" data-scache="2">2 GB</button>
+                        <button type="button" class="seg-btn active" data-scache="4">4 GB</button>
+                        <button type="button" class="seg-btn" data-scache="8">8 GB</button>
+                      </div>
+                    </div>
+
+                    <div class="st-field" data-perf-os="linux" id="perfPrimeRow">
+                      <span data-i18n="perf_prime_label">Hybrid GPU selection</span>
+                      <div class="seg" id="perfPrimeSeg">
+                        <button type="button" class="seg-btn active" data-prime="auto" data-i18n="set_auto">Auto</button>
+                        <button type="button" class="seg-btn" data-prime="off" data-i18n="perf_prime_igpu">iGPU (Battery)</button>
+                      </div>
+                    </div>
+
+                    <div class="st-field perf-field-stack" data-perf-os="linux">
+                      <div class="perf-field-col">
+                        <span data-i18n="set_hw_accel">Launcher hardware acceleration</span>
+                        <small class="perf-subnote" data-i18n="set_hw_accel_desc">Render the launcher window on GPU. If the window turns black, switch this off. Requires restart.</small>
+                      </div>
+                      <button type="button" class="toggle" id="hwAccelToggle" role="switch" aria-checked="false" data-i18n-aria="set_hw_accel"></button>
+                    </div>
+
+                    <div class="st-field perf-field-stack" data-perf-os="windows">
+                      <div class="perf-field-col">
+                        <span data-i18n="perf_grp_wingpu">Windows High-Performance GPU preference (registry)</span>
+                        <small class="perf-subnote" data-i18n="perf_restart_required">Applies on next launch or launcher restart</small>
+                      </div>
+                      <button type="button" class="toggle" id="perfWinGpuToggle" role="switch" aria-checked="false" data-i18n-aria="perf_grp_wingpu"></button>
+                    </div>
+
+                    <p class="perf-subnote" data-perf-os="macos" data-i18n="perf_macos_gpu_note">macOS automatically manages Metal/OpenGL driver threading and unified GPU memory.</p>
+                  </section>
+
+                  <section class="st-card" id="bridgeSettingsCard">
+                    <div class="st-card-head st-card-head-row">
+                      <h3 data-i18n="bridge_sect_title">RimeBridge JVM &amp; In-Game Features</h3>
+                      <button type="button" class="toggle on" id="bridgeEnabledToggle" role="switch" aria-checked="true" data-i18n-aria="bridge_sect_title"></button>
+                    </div>
+                    <p class="perf-subnote" data-i18n="bridge_sect_desc">Turn off the master switch to launch stock Minecraft JVM with zero -javaagent.</p>
+
+                    <div class="bridge-sub-rows" id="bridgeSubRows">
+                      <div class="st-field">
+                        <span data-i18n="bridge_tel_toggle">Live FPS, 1% Low, RAM &amp; GC telemetry</span>
+                        <button type="button" class="toggle on" id="bridgeTelToggle" role="switch" aria-checked="true" data-i18n-aria="bridge_tel_toggle"></button>
+                      </div>
+
+                      <div class="st-field" id="bridgeIntervalRow">
+                        <span data-i18n="bridge_interval">Telemetry interval</span>
+                        <div class="seg" id="bridgeIntervalSeg">
+                          <button type="button" class="seg-btn" data-biv="500">0.5s</button>
+                          <button type="button" class="seg-btn active" data-biv="1000">1s</button>
+                          <button type="button" class="seg-btn" data-biv="2000">2s</button>
+                        </div>
+                      </div>
+
+                      <div class="st-field">
+                        <span data-i18n="bridge_ingame_ui">In-game Toast, F3 line &amp; window title</span>
+                        <button type="button" class="toggle on" id="bridgeUiToggle" role="switch" aria-checked="true" data-i18n-aria="bridge_ingame_ui"></button>
+                      </div>
+
+                      <div class="st-field">
+                        <span data-i18n="bridge_hot_skin">Hot-reload Skin &amp; Cape while playing</span>
+                        <button type="button" class="toggle on" id="bridgeHotSkinToggle" role="switch" aria-checked="true" data-i18n-aria="bridge_hot_skin"></button>
+                      </div>
+
+                      <div class="st-field">
+                        <span data-i18n="bridge_hd_skins">Unlock Vanilla HD Skins (128×-1024×)</span>
+                        <button type="button" class="toggle on" id="bridgeHdSkinToggle" role="switch" aria-checked="true" data-i18n-aria="bridge_hd_skins"></button>
+                      </div>
+
+                      <div class="st-field">
+                        <span data-i18n="bridge_skin_sync">Offline server community sync</span>
+                        <button type="button" class="toggle on" id="bridgeSkinSyncToggle" role="switch" aria-checked="true" data-i18n-aria="bridge_skin_sync"></button>
+                      </div>
+
+                      <div class="st-field">
+                        <span data-i18n="bridge_auto_gc">Auto-trim idle RAM</span>
+                        <button type="button" class="toggle on" id="bridgeAutoGcToggle" role="switch" aria-checked="true" data-i18n-aria="bridge_auto_gc"></button>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="st-col">
+                  <section class="st-card">
+                    <div class="st-card-head st-card-head-row">
+                      <h3 data-i18n="perf_sect_cpu">In-Game CPU &amp; Chunk Engine (No visual loss)</h3>
+                      <button type="button" class="toggle on" id="perfMcOptsToggle" role="switch" aria-checked="true" data-i18n-aria="perf_grp_mcopts"></button>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_chunk_mode">Chunk builder</span>
+                      <div class="seg" id="perfChunkSeg">
+                        <button type="button" class="seg-btn" data-chunk="0" data-i18n="perf_chunk_0">Threaded</button>
+                        <button type="button" class="seg-btn active" data-chunk="1" data-i18n="perf_chunk_1">Semi-Blocking</button>
+                        <button type="button" class="seg-btn" data-chunk="2" data-i18n="perf_chunk_2">Blocking</button>
+                      </div>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="mc_sim">Simulation distance</span>
+                      <input type="range" class="range" id="perfSimRange" min="5" max="32" step="1" value="8">
+                      <b id="perfSimVal">8 chunks</b>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_entity_dist">Entity distance</span>
+                      <input type="range" class="range" id="perfEntityRange" min="50" max="200" step="25" value="75">
+                      <b id="perfEntityVal">75%</b>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_biome_blend">Biome blend</span>
+                      <input type="range" class="range" id="perfBiomeRange" min="0" max="7" step="1" value="2">
+                      <b id="perfBiomeVal">5×5</b>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_cloud_range">Cloud range</span>
+                      <input type="range" class="range" id="perfCloudRange" min="8" max="64" step="4" value="32">
+                      <b id="perfCloudVal">32 chunks</b>
+                    </div>
+                  </section>
+
+                  <section class="st-card">
+                    <div class="st-card-head">
+                      <h3 data-i18n="perf_sect_gfx">Graphics &amp; FPS Fine-Tuning (options.txt)</h3>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="mc_gfx">Graphics</span>
+                      <div class="seg" id="perfGfxSeg">
+                        <button type="button" class="seg-btn" data-pgfx="0" data-i18n="mc_gfx_fast">Fast</button>
+                        <button type="button" class="seg-btn active" data-pgfx="1" data-i18n="mc_gfx_fancy">Fancy</button>
+                        <button type="button" class="seg-btn" data-pgfx="2" data-i18n="mc_gfx_fab">Fabulous</button>
+                      </div>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_particles">Particles</span>
+                      <div class="seg" id="perfPartSeg">
+                        <button type="button" class="seg-btn active" data-ppart="0" data-i18n="perf_part_0">All</button>
+                        <button type="button" class="seg-btn" data-ppart="1" data-i18n="perf_part_1">Decreased</button>
+                        <button type="button" class="seg-btn" data-ppart="2" data-i18n="perf_part_2">Minimal</button>
+                      </div>
+                    </div>
+
+                    <div class="st-field">
+                      <span data-i18n="perf_mipmap">Mipmap levels</span>
+                      <div class="seg" id="perfMipmapSeg">
+                        <button type="button" class="seg-btn" data-pmip="0">0</button>
+                        <button type="button" class="seg-btn" data-pmip="1">1</button>
+                        <button type="button" class="seg-btn" data-pmip="2">2</button>
+                        <button type="button" class="seg-btn" data-pmip="3">3</button>
+                        <button type="button" class="seg-btn active" data-pmip="4">4</button>
+                      </div>
+                    </div>
+
+                    <div class="perf-sw-grid">
+                      <div class="perf-sw-cell">
+                        <span data-i18n="perf_vsync">VSync</span>
+                        <button type="button" class="toggle on" id="perfVsyncToggle" role="switch" aria-checked="true" data-i18n-aria="perf_vsync"></button>
+                      </div>
+                      <div class="perf-sw-cell">
+                        <span data-i18n="perf_ao">Smooth lighting</span>
+                        <button type="button" class="toggle on" id="perfAoToggle" role="switch" aria-checked="true" data-i18n-aria="perf_ao"></button>
+                      </div>
+                      <div class="perf-sw-cell">
+                        <span data-i18n="perf_shadows">Entity shadows</span>
+                        <button type="button" class="toggle on" id="perfShadowsToggle" role="switch" aria-checked="true" data-i18n-aria="perf_shadows"></button>
+                      </div>
+                      <div class="perf-sw-cell">
+                        <span data-i18n="perf_clouds">Clouds</span>
+                        <button type="button" class="toggle on" id="perfCloudsToggle" role="switch" aria-checked="true" data-i18n-aria="perf_clouds"></button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="st-card">
+                    <div class="st-card-head">
+                      <h3 data-i18n="perf_detected_hw">Detected hardware</h3>
+                    </div>
+                    <code class="perf-code-block" id="perfHwSummary">-</code>
+
+                    <div class="perf-diag-block">
+                      <div class="perf-diag-head">
+                        <span data-i18n="perf_flags_label">Generated JVM flags</span>
+                        <button type="button" class="btn-ghost btn-sm perf-copy-btn" id="perfCopyFlags" title="Copy" data-i18n-title="btn_copy">
+                          <span data-icon="copy" data-icon-size="13"></span>
+                          <span data-i18n="btn_copy">Copy</span>
+                        </button>
+                      </div>
+                      <code class="perf-code-block" id="perfFlagsCode">-</code>
+                    </div>
+
+                    <div class="perf-diag-block">
+                      <div class="perf-diag-head">
+                        <span data-i18n="perf_env_label">Game environment variables</span>
+                        <button type="button" class="btn-ghost btn-sm perf-copy-btn" id="perfCopyEnv" title="Copy" data-i18n-title="btn_copy">
+                          <span data-icon="copy" data-icon-size="13"></span>
+                          <span data-i18n="btn_copy">Copy</span>
+                        </button>
+                      </div>
+                      <code class="perf-code-block" id="perfEnvCode">-</code>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <section class="st-card bridge-live-wide" id="bridgeLiveCard">
+                <div class="bridge-live-head">
+                  <div class="bridge-live-title-wrap">
+                    <h3 data-i18n="bridge_live_title">RimeBridge Live Monitor</h3>
+                    <span class="bridge-gpu-chip" id="bmGpuChip" hidden>-</span>
+                  </div>
+                  <div class="bridge-live-acts">
+                    <span class="bridge-status-pill" id="bridgeLivePill">
+                      <i aria-hidden="true"></i>
+                      <span id="bridgeLivePillTx" data-i18n="bridge_idle">Waiting for game</span>
+                    </span>
+                    <button type="button" class="btn-ghost btn-sm" id="bridgeTrimRamBtn" disabled data-i18n="bridge_trim_ram">Trim idle RAM</button>
+                  </div>
+                </div>
+
+                <div class="bridge-metrics bridge-metrics-wide">
+                  <div class="bridge-metric"><span data-i18n="bridge_m_fps">FPS</span><b id="bmFps">-</b></div>
+                  <div class="bridge-metric"><span data-i18n="bridge_m_low1">1% Low</span><b id="bmLow1">-</b></div>
+                  <div class="bridge-metric"><span data-i18n="bridge_m_low01">0.1% Low</span><b id="bmLow01">-</b></div>
+                  <div class="bridge-metric"><span data-i18n="bridge_m_frame">Frame time</span><b id="bmFrameMs">-</b></div>
+                  <div class="bridge-metric"><span data-i18n="bridge_m_heap">RAM Heap</span><b id="bmHeap">-</b></div>
+                  <div class="bridge-metric"><span data-i18n="bridge_m_alloc">GC / CPU</span><b id="bmAllocCpu">-</b></div>
+                </div>
+
+                <div class="bridge-spark-wrap bridge-spark-wide">
+                  <svg class="bridge-spark" id="bridgeSparkSvg" viewBox="0 0 640 84" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="bridgeSparkGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="currentColor" stop-opacity="0.28"></stop>
+                        <stop offset="100%" stop-color="currentColor" stop-opacity="0.01"></stop>
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="21" x2="640" y2="21" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"></line>
+                    <line x1="0" y1="42" x2="640" y2="42" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"></line>
+                    <line x1="0" y1="63" x2="640" y2="63" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"></line>
+                    <polygon id="bridgeSparkArea" fill="url(#bridgeSparkGrad)" points=""></polygon>
+                    <polyline id="bridgeSparkLine" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                  </svg>
+                  <div class="bridge-spark-idle" id="bridgeSparkIdle" data-i18n="bridge_spark_idle">Launch Minecraft to stream live FPS, 1% Low, RAM &amp; GC telemetry here.</div>
+                </div>
+
+                <div class="bridge-summary" id="bridgeSummaryBox" hidden>
+                  <div class="bridge-summary-head">
+                    <b data-i18n="bridge_sum_title">Last session performance report</b>
+                    <span id="bridgeSumMeta">-</span>
+                  </div>
+                  <p id="bridgeSumBody">-</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="set-pane" data-pane="gameplay">
+            <div class="st-grid">
+              <div class="st-col">
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="set_folder_t">Game folder &amp; isolation</h3>
+                    <p data-i18n="set_folder_d">Where mods, configs and saves live. Isolate profiles so modded versions never collide.</p>
+                  </div>
+                  <div class="st-field">
+                    <code id="gameDirCode">~/.minecraft</code>
+                    <button class="btn-ghost btn-sm" id="openDirBtn" data-i18n="set_open">Open</button>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_isolate">Per-profile game folders</span>
+                    <button class="toggle" id="isolateToggle" role="switch" aria-checked="false" aria-label="Per-profile game folders"></button>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_latest_log">Latest game log &amp; crash diagnosis</span>
+                    <button class="btn-ghost btn-sm" id="openLogBtn" data-i18n="set_view_log">View log</button>
+                  </div>
+                </section>
+
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="set_discord_title">Discord Rich Presence</h3>
+                    <p data-i18n="set_discord_sub">Show your current Minecraft version and loader on your Discord profile.</p>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_discord_label">Show playing status on Discord</span>
+                    <button class="toggle" id="discordRpcToggle" role="switch" aria-checked="true" aria-label="Discord Rich Presence"></button>
+                  </div>
+                </section>
+              </div>
+
+              <div class="st-col">
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="set_win_t">Window &amp; resolution</h3>
+                    <p data-i18n="set_win_d">Fullscreen mode or custom game window dimensions.</p>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_fullscreen">Fullscreen</span>
+                    <button class="toggle" id="fsToggle" role="switch" aria-checked="false" aria-label="Fullscreen"></button>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_res">Custom resolution</span>
+                    <div class="st-res-inputs">
+                      <div class="num-stepper">
+                        <button type="button" class="num-step-btn" data-step-target="resWidth" data-step-delta="-80" aria-label="−">−</button>
+                        <input type="number" class="st-input sm" id="resWidth" min="320" max="7680" placeholder="Width" data-i18n="set_width">
+                        <button type="button" class="num-step-btn" data-step-target="resWidth" data-step-delta="80" aria-label="+">+</button>
+                      </div>
+                      <span class="st-res-x">×</span>
+                      <div class="num-stepper">
+                        <button type="button" class="num-step-btn" data-step-target="resHeight" data-step-delta="-45" aria-label="−">−</button>
+                        <input type="number" class="st-input sm" id="resHeight" min="240" max="4320" placeholder="Height" data-i18n="set_height">
+                        <button type="button" class="num-step-btn" data-step-target="resHeight" data-step-delta="45" aria-label="+">+</button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="set_java_t">Java installation</h3>
+                    <p data-i18n="set_java_d">Leave blank to auto-manage Eclipse Temurin JRE per Minecraft version.</p>
+                  </div>
+                  <div class="st-field">
+                    <input type="text" class="st-input" id="javaPathInput" placeholder="Auto (managed Temurin JRE)" data-i18n="set_java_ph" spellcheck="false">
+                    <button class="btn-ghost btn-sm" id="javaPickBtn" data-i18n="set_browse">Browse</button>
+                    <button class="btn-ghost btn-sm" id="javaClearBtn" data-i18n="set_auto">Auto</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-pane" data-pane="minecraft">
+            <div class="st-grid">
+              <div class="st-col">
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="mc_opts_title">Minecraft options.txt</h3>
+                    <p data-i18n="mc_opts_sub">Edit in-game video, FOV, brightness and language directly before launching.</p>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="mc_render">Render distance</span>
+                    <input type="range" class="range" id="mcRenderRange" min="2" max="32" step="1" value="12">
+                    <b id="mcRenderVal">12 chunks</b>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="mc_sim">Simulation distance</span>
+                    <input type="range" class="range" id="mcSimRange" min="5" max="32" step="1" value="8">
+                    <b id="mcSimVal">8 chunks</b>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="mc_fps">Max FPS</span>
+                    <input type="range" class="range" id="mcFpsRange" min="30" max="260" step="10" value="120">
+                    <b id="mcFpsVal">120</b>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="mc_gfx">Graphics</span>
+                    <div class="seg" id="mcGfxSeg">
+                      <button type="button" class="seg-btn" data-gfx="0" data-i18n="mc_gfx_fast">Fast</button>
+                      <button type="button" class="seg-btn active" data-gfx="1" data-i18n="mc_gfx_fancy">Fancy</button>
+                      <button type="button" class="seg-btn" data-gfx="2" data-i18n="mc_gfx_fab">Fabulous</button>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="st-col">
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="mc_cam_t">Camera, brightness &amp; quick presets</h3>
+                    <p data-i18n="mc_cam_d">Instant Fullbright, FOV tuning, FPS preset and language sync.</p>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="mc_fov">FOV</span>
+                    <input type="range" class="range" id="mcFovRange" min="30" max="110" step="1" value="70">
+                    <b id="mcFovVal">70°</b>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="mc_gamma">Brightness (Gamma)</span>
+                    <input type="range" class="range" id="mcGammaRange" min="0" max="500" step="10" value="100">
+                    <b id="mcGammaVal">100%</b>
+                  </div>
+                  <div class="st-inline">
+                    <button type="button" class="btn-ghost btn-sm" id="mcUltraBtn" data-i18n="perf_level_ultra">Ultra Performance</button>
+                    <button type="button" class="btn-ghost btn-sm" id="mcSyncLang" data-i18n="mc_sync_lang">Sync launcher language</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-pane" data-pane="memory">
+            <div class="st-grid">
+              <div class="st-col">
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="set_mem_t">Memory (-Xmx)</h3>
+                    <p id="ramSystemNote" data-i18n="set_ram_note">RAM allocated to Minecraft (-Xmx). Automatically capped to a safe share of system RAM.</p>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_ram">Allocated</span>
+                    <input type="range" class="range" id="ramRange" min="1" max="12" step="0.5" value="4">
+                    <b id="ramVal">4 GB</b>
+                  </div>
+                </section>
+              </div>
+
+              <div class="st-col">
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="set_jvm_t">JVM arguments</h3>
+                    <p data-i18n="set_jvm_d">Optional extra Java flags passed before the main class (e.g. G1GC tuning).</p>
+                  </div>
+                  <div class="st-field">
+                    <input type="text" class="st-input" id="jvmArgsInput" placeholder="-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions …" spellcheck="false">
+                  </div>
+                  <div class="st-inline">
+                    <button class="btn-primary btn-sm" id="jvmPresetG1" data-i18n="set_g1_preset">Apply G1GC preset</button>
+                    <button class="btn-ghost btn-sm" id="jvmPresetClear" data-i18n="set_clear_flags">Clear flags</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-pane" data-pane="about">
+            <div class="st-grid">
+              <div class="st-col">
+                <section class="st-card">
+                  <div class="about-brand">
+                    <img class="about-logo" src="/logo.png" alt="RimeLauncher">
+                    <div class="st-card-head">
+                      <h3>RimeLauncher</h3>
+                      <p data-i18n="set_about_d">Offline accounts, Fabric/Quilt/Forge/NeoForge, mod library, worlds &amp; server list for Linux, Windows &amp; macOS.</p>
+                    </div>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_data_dir">Data folder</span>
+                    <code id="dataDirCode">~/.rimelauncher</code>
+                    <button class="btn-ghost btn-sm" id="openDataBtn" data-i18n="set_open">Open</button>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_platform">Platform</span>
+                    <code id="aboutPlatform">-</code>
+                  </div>
+                </section>
+              </div>
+
+              <div class="st-col">
+                <section class="st-card">
+                  <div class="st-card-head">
+                    <h3 data-i18n="set_upd_t">Build &amp; setup</h3>
+                    <p data-i18n="set_upd_d">Version info and setup wizard.</p>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_build">Build</span>
+                    <code id="aboutVersion">v0.2.2-beta</code>
+                  </div>
+                  <div class="st-field">
+                    <span data-i18n="set_onboarding">Onboarding</span>
+                    <button class="btn-ghost btn-sm" id="openSetupBtn" data-i18n="setup_run_again">Setup wizard</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="page-account">
+        <header class="page-head">
+          <div class="ph-text">
+            <h2 data-i18n="acc_title">Accounts</h2>
+            <p data-i18n="acc_sub">Who you play as. Accounts stay on this machine - nothing is sent anywhere.</p>
+          </div>
+          <div class="acc-head-actions">
+            <button type="button" class="btn-ghost btn-sm" id="accFocusLocalBtn">
+              <span data-icon="user" data-icon-size="14"></span>
+              <span>+ <span data-i18n="acc_tab_local">Local</span></span>
+            </button>
+            <button type="button" class="btn-primary btn-sm" id="msLoginBtn">
+              <svg width="14" height="14" viewBox="0 0 21 21" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+                <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+                <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+                <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+              </svg>
+              <span data-i18n="acc_ms_btn">Sign in with Microsoft</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="acc-studio">
+          <div class="acc-current card" id="accCurrent">
+            <div class="acc-big-ava" id="accBigAva"></div>
+            <div class="acc-current-info">
+              <div class="acc-current-top">
+                <span class="acc-current-name" id="accCurrentName" data-i18n="acc_not_logged">Not signed in</span>
+                <span class="acc-current-kind" id="accCurrentKind" data-i18n="acc_add_hint">Add an account to start playing</span>
+              </div>
+              <span class="acc-current-uuid" id="accCurrentUuid" title="Click to copy UUID" data-i18n-title="acc_uuid_tip">-</span>
+            </div>
+            <div class="acc-skin-actions" id="accSkinActions" hidden>
+              <button class="btn-primary btn-sm" id="accOpenWardrobe" title="Open Skin Studio" data-i18n-title="acc_open_skin_tip">
+                <span data-icon="shirt" data-icon-size="14"></span>
+                <span data-i18n="nav_wardrobe">Skin</span>
+              </button>
+              <button class="btn-ghost btn-sm" id="accSkinReset" hidden title="Revert to default skin" data-i18n-title="acc_reset_skin_tip" data-i18n="acc_reset_skin">Reset</button>
+            </div>
+          </div>
+
+          <div class="ms-code-box" id="msCodeBox" hidden>
+            <div class="ms-dock-info">
+              <span class="auth-opt-ico ms-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 21 21" fill="none">
+                  <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+                  <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+                  <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+                  <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+                </svg>
+              </span>
+              <div class="ms-dock-tx">
+                <h4 data-i18n="acc_add_ms_t">Sign in with Microsoft</h4>
+                <div class="ms-code-status" id="msCodeStatus" data-i18n="acc_ms_waiting">Open the link, paste the code above, and sign in.</div>
+              </div>
+            </div>
+            <div class="ms-code-row">
+              <code id="msUserCode" class="ms-user-code">--------</code>
+              <button type="button" class="btn-ghost btn-sm" id="msCopyCode" data-i18n="btn_copy">Copy</button>
+            </div>
+            <div class="ms-code-acts">
+              <button type="button" class="btn-primary btn-sm" id="msOpenLink" data-i18n="acc_ms_open">Open Microsoft</button>
+              <button type="button" class="btn-ghost btn-sm" id="msCancelBtn" data-i18n="srv_cancel">Cancel</button>
+            </div>
+          </div>
+
+          <div class="acc-roster-head">
+            <div class="acc-roster-title">
+              <h4 class="acc-sect" data-i18n="acc_saved_sect">Saved accounts</h4>
+              <span class="count-pill"><b id="accSavedCount">0</b> <span data-i18n="acc_saved">saved</span></span>
+            </div>
+            <div class="acc-filters" role="tablist" aria-label="Filter accounts">
+              <button type="button" class="acc-filter is-active" data-acc-filter="all" data-i18n="lib_f_all">All</button>
+              <button type="button" class="acc-filter" data-acc-filter="msa" data-i18n="label_msa">Microsoft</button>
+              <button type="button" class="acc-filter" data-acc-filter="offline" data-i18n="acc_tab_local">Local</button>
+            </div>
+          </div>
+
+          <div id="accList" class="acc-grid"></div>
+
+          <div class="acc-add-grid" id="accAddDock">
+            <div class="auth-card">
+              <div class="auth-opt-head">
+                <span class="auth-opt-ico ms-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 21 21" fill="none">
+                    <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+                    <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+                    <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+                    <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+                  </svg>
+                </span>
+                <div class="auth-opt-tx">
+                  <h4 data-i18n="acc_add_ms_t">Sign in with Microsoft</h4>
+                  <p data-i18n="acc_add_ms_d">Play on official servers with your Microsoft account that owns Minecraft.</p>
+                </div>
+              </div>
+              <button type="button" class="btn-primary wide" id="msLoginBtn2" data-i18n="acc_ms_btn">Sign in with Microsoft</button>
+            </div>
+
+            <div class="auth-card">
+              <div class="auth-opt-head">
+                <span class="auth-opt-ico"><span data-icon="user" data-icon-size="18"></span></span>
+                <div class="auth-opt-tx">
+                  <h4 data-i18n="acc_add_offline_t">Add an offline account</h4>
+                  <p data-i18n="acc_add_offline_d">Type any in-game name. Saved locally on this machine - no password, no email.</p>
+                </div>
+              </div>
+              <div class="acc-local-row">
+                <input type="text" id="offlineName" placeholder="In-game name (e.g. Steve)" data-i18n="acc_offline_ph" maxlength="16">
+                <button type="button" class="btn-primary" id="offlineGo" data-i18n="acc_add_btn">Add account</button>
+              </div>
+              <span class="auth-opt-note" data-i18n="acc_skin_note">Open the Skin tab to equip community skins &amp; capes - works in both Vanilla and Modded.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="overlay" id="confirmOverlay">
+        <div class="modal confirm-modal">
+          <span class="modal-eyebrow"><span data-icon="warning" data-icon-size="12"></span><span data-i18n="confirm_eyebrow">Confirm</span></span>
+          <h3 id="confirmTitle" data-i18n="confirm_title">Are you sure?</h3>
+          <p class="msub" id="confirmMsg"></p>
+          <div class="confirm-actions">
+            <button class="btn-ghost btn-sm" id="confirmNo" data-i18n="confirm_keep">Keep</button>
+            <button class="btn-danger btn-sm" id="confirmYes" data-i18n="confirm_delete">Delete</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="platOverlay">
+        <div class="modal plat-modal">
+          <button class="dm-close" id="platClose" aria-label="Close" data-i18n-aria="win_close">
+            <span data-icon="close" data-icon-size="16"></span>
+          </button>
+          <span class="modal-eyebrow"><span data-icon="layers" data-icon-size="12"></span><span data-i18n="label_loader">Loader</span></span>
+          <h3 id="platTitle" data-i18n="disc_install">Install</h3>
+          <p class="msub" id="platSub" data-i18n="plat_choose_sub">Choose a platform</p>
+          <div class="plat-grid" id="platGrid"></div>
+          <div class="confirm-actions">
+            <button class="btn-danger btn-sm" id="platUninstallAll" hidden data-i18n="btn_uninstall">Uninstall</button>
+            <button class="btn-ghost btn-sm" id="platCancel" data-i18n="srv_cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="lvOverlay">
+        <div class="modal lv-modal">
+          <button class="dm-close" id="lvClose" aria-label="Close" data-i18n-aria="win_close">
+            <span data-icon="close" data-icon-size="16"></span>
+          </button>
+          <span class="modal-eyebrow"><img class="lv-ico" id="lvIco" src="/loaders/fabric.png" alt=""><span id="lvEyebrow">Loader</span></span>
+          <h3 id="lvTitle">Version</h3>
+          <p class="msub" id="lvSub" data-i18n="lv_sub">Pick the loader build to install. The recommended one suits most players.</p>
+          <div class="lv-list" id="lvList"></div>
+          <div class="confirm-actions">
+            <button class="btn-ghost btn-sm" id="lvCancel" data-i18n="srv_cancel">Cancel</button>
+            <button class="btn-primary btn-sm" id="lvInstall" data-i18n="disc_install">Install</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="uninstallOverlay">
+        <div class="modal uninst-modal">
+          <button class="dm-close" id="uninstClose" aria-label="Close" data-i18n-aria="win_close">
+            <span data-icon="close" data-icon-size="16"></span>
+          </button>
+          <span class="modal-eyebrow"><span data-icon="trash" data-icon-size="12"></span><span data-i18n="btn_uninstall">Uninstall</span></span>
+          <h3 id="uninstTitle" data-i18n="btn_uninstall">Uninstall</h3>
+          <p class="msub" id="uninstSub"></p>
+          <div class="uninst-list" id="uninstList"></div>
+          <div class="confirm-actions">
+            <button type="button" class="btn-ghost btn-sm" id="uninstCancel" data-i18n="srv_cancel">Cancel</button>
+            <button type="button" class="btn-danger btn-sm" id="uninstAllBtn" data-i18n="btn_uninstall_all">Uninstall all</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="catalogDetailOverlay">
+        <div class="modal cat-detail-modal">
+          <button class="dm-close" id="catDetailClose" aria-label="Close" data-i18n-aria="win_close">
+            <span data-icon="close" data-icon-size="16"></span>
+          </button>
+          <div class="cat-det-head">
+            <span class="cat-det-ico" id="catDetIco"></span>
+            <div class="cat-det-title">
+              <h3 id="catDetTitle" data-i18n="label_project">Project</h3>
+              <span class="cat-det-sub" id="catDetSub">-</span>
+            </div>
+          </div>
+          <div class="cat-det-body upd-notes" id="catDetBody"></div>
+          <div class="cat-det-foot">
+            <div class="cat-det-ver">
+              <span data-i18n="label_version">Version</span>
+              <select id="catDetVerSelect" class="st-input"></select>
+            </div>
+            <div class="upd-actions">
+              <button type="button" class="btn-ghost btn-sm" id="catDetExt">Modrinth</button>
+              <button type="button" class="btn-primary btn-sm" id="catDetInstall">Install</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="srvOverlay">
+        <div class="modal srv-modal">
+          <button class="dm-close" id="srvClose" aria-label="Close" data-i18n-aria="win_close">
+            <span data-icon="close" data-icon-size="16"></span>
+          </button>
+          <span class="modal-eyebrow"><span data-icon="servers" data-icon-size="12"></span><span data-i18n="label_server">Server</span></span>
+          <h3 id="srvModalTitle" data-i18n="srv_add">Add server</h3>
+          <p class="msub" data-i18n="srv_add_sub">Enter a server address - host:port is supported</p>
+          <div class="srv-form">
+            <label class="srv-field">
+              <span data-i18n="srv_name">Display name</span>
+              <input type="text" id="srvName" placeholder="Hypixel" maxlength="48">
+            </label>
+            <label class="srv-field">
+              <span data-i18n="srv_address">Address</span>
+              <input type="text" id="srvAddress" placeholder="mc.hypixel.net" maxlength="128" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="srv-preview" id="srvPreview" hidden></div>
+          </div>
+          <div class="confirm-actions">
+            <button class="btn-ghost btn-sm" id="srvTest" data-i18n="srv_test">Test ping</button>
+            <button class="btn-ghost btn-sm" id="srvCancel" data-i18n="srv_cancel">Cancel</button>
+            <button class="btn-primary btn-sm" id="srvSave" data-i18n="srv_save">Save</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="srvDetailOverlay">
+        <div class="modal srv-detail-modal">
+          <button class="dm-close" id="srvDetailClose" aria-label="Close" data-i18n-aria="win_close">
+            <span data-icon="close" data-icon-size="16"></span>
+          </button>
+          <div class="srv-detail-head">
+            <span class="srv-detail-ico" id="srvDetailIco"></span>
+            <div class="srv-detail-title">
+              <h3 id="srvDetailName" data-i18n="label_server">Server</h3>
+              <span class="srv-detail-addr" id="srvDetailAddr">-</span>
+            </div>
+          </div>
+          <div class="srv-detail-motd" id="srvDetailMotd"></div>
+          <div class="srv-detail-stats" id="srvDetailStats"></div>
+          <div class="srv-detail-players" id="srvDetailPlayers"></div>
+          <div class="confirm-actions">
+            <button class="btn-ghost btn-sm" id="srvDetailCopy" data-i18n="srv_copy_ip">Copy IP + port</button>
+            <button class="btn-primary btn-sm" id="srvDetailJoin" data-i18n="srv_join">Join server</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="donateOverlay">
+        <div class="modal donate-modal" id="donateModal">
+          <div class="dm-thanks" id="dmThanks" hidden>
+            <div class="dm-hearts" aria-hidden="true"></div>
+            <div class="dm-thanks-badge">
+              <span data-icon="snowflake" data-icon-size="12"></span>
+              <span>RimeLauncher</span>
+              <span class="dm-thanks-badge-heart" data-icon="heartSolid" data-icon-size="11"></span>
+            </div>
+            <svg class="dm-thanks-check" viewBox="0 0 52 52" aria-hidden="true">
+              <circle cx="26" cy="26" r="24"/>
+              <path d="M15 27l8 8 15-15"/>
+            </svg>
+            <b class="dm-thanks-row"><span data-i18n="dm_thanks_title">Thank you so much!</span><span class="dm-thanks-ico" data-icon="heartSolid" data-icon-size="20"></span></b>
+            <span class="dm-thanks-sub" data-i18n="dm_thanks_sub">Your support means a lot and keeps RimeLauncher growing. Have fun playing!</span>
+            <div class="dm-thanks-foot">
+              <button type="button" class="btn-ghost btn-sm" id="dmThanksClose" data-i18n="dm_close">Close</button>
+            </div>
+          </div>
+          <div class="dm-shell">
+            <header class="dm-topbar">
+              <div class="dm-topbar-left">
+                <span class="dm-eyebrow"><span data-icon="heartSolid" data-icon-size="12"></span><span data-i18n="dm_eyebrow">Support</span></span>
+                <h3 class="dm-title-row"><span data-i18n="dm_title">Support RimeLauncher</span><span class="dm-title-ico" data-icon="snowflake" data-icon-size="17"></span></h3>
+              </div>
+              <button class="dm-close-btn" id="donateClose" aria-label="Close">
+                <span data-icon="close" data-icon-size="16"></span>
+              </button>
+            </header>
+            <div class="dm-content">
+              <aside class="dm-qr-panel">
+                <div class="dm-qr-card">
+                  <img src="/donate/zalopay-qr.png" alt="ZaloPay QR code - BUI QUANG HUY">
+                </div>
+                <div class="dm-pay-meta">
+                  <img class="dm-pay-logo" src="/donate/zalopay.png" alt="ZaloPay">
+                  <span class="dm-qr-hint" data-i18n="dm_qr_hint">Scan with ZaloPay or your phone camera</span>
+                </div>
+              </aside>
+              <div class="dm-info-panel">
+                <p class="dm-lead" data-i18n="dm_lead">RimeLauncher is completely free with no ads. If it saves you time, a coffee helps keep updates and maintenance going.</p>
+                <div class="dm-row">
+                  <div class="dm-row-tx">
+                    <span class="dm-row-k" data-i18n="dm_recipient">Recipient</span>
+                    <b class="dm-row-v">BUI QUANG HUY</b>
+                  </div>
+                  <span class="dm-method-pill">ZaloPay</span>
+                </div>
+              </div>
+            </div>
+            <footer class="dm-footer">
+              <button class="btn-ghost btn-sm" id="donateCancel" data-i18n="dm_close">Close</button>
+              <button class="btn-donate btn-sm dm-done" id="donateDone"><span data-icon="heartSolid" data-icon-size="13"></span><span data-i18n="dm_done">I donated</span></button>
+            </footer>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="logOverlay">
+        <div class="modal log-modal">
+          <button class="dm-close" id="logClose" aria-label="Close">
+            <span data-icon="close" data-icon-size="16"></span>
+          </button>
+          <div class="log-head">
+            <div class="log-head-top">
+              <span class="modal-eyebrow"><span data-icon="terminal" data-icon-size="12"></span><span data-i18n="log_eyebrow">Diagnostics</span></span>
+              <div class="log-counters" id="logCounters"></div>
+            </div>
+            <h3 id="logTitle" data-i18n="log_title">Game log</h3>
+            <code class="log-path" id="logPath">-</code>
+          </div>
+          <div class="crash-card" id="logDiag" hidden></div>
+          <div class="log-toolbar">
+            <div class="lib2-pills" id="logFilterPills" role="group" aria-label="Filter log level">
+              <button type="button" class="lib2-filter on" data-lfilt="all" data-i18n="log_all">All</button>
+              <button type="button" class="lib2-filter" data-lfilt="err" data-i18n="log_err">Errors</button>
+              <button type="button" class="lib2-filter" data-lfilt="warn" data-i18n="log_warn">Warnings</button>
+            </div>
+            <div class="log-search">
+              <span data-icon="search" data-icon-size="14"></span>
+              <input id="logSearch" type="text" placeholder="Filter log lines…" data-i18n="log_search_ph" aria-label="Filter log lines">
+            </div>
+          </div>
+          <div class="log-pre" id="logContent" data-i18n="log_empty">No log output yet.</div>
+          <div class="confirm-actions">
+            <button class="btn-ghost btn-sm" id="logRefresh" data-i18n="btn_refresh">Refresh</button>
+            <button class="btn-ghost btn-sm" id="logCopy" data-i18n="btn_copy">Copy</button>
+            <button class="btn-primary btn-sm" id="logOpenFile" data-i18n="log_open_file">Open file</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="installOverlay">
+        <div class="splash-win inst-modal" id="instModalWin">
+          <div class="splash-art" aria-hidden="true"></div>
+          <div class="splash-top">
+            <div class="splash-top-left">
+              <span class="splash-ver-pill inst-ver-pill" id="instComboPill">Vanilla · 1.21.11</span>
+            </div>
+            <div class="splash-win-btns">
+              <button type="button" class="inst-bg-btn" id="instHideBtn" data-i18n="inst_hide_bg">Run in background</button>
+            </div>
+          </div>
+
+          <div class="splash-center inst-center">
+            <div class="inst-loader-orb">
+              <img id="instLoaderIco" src="/loaders/vanilla.png" alt="">
+            </div>
+            <div class="inst-title-wrap">
+              <div class="inst-eyebrow" data-i18n="btn_installing">INSTALLING</div>
+              <div class="inst-title" id="instTitle">Vanilla 1.21.11</div>
+            </div>
+          </div>
+
+          <div class="inst-steps" id="instSteps">
+            <span class="inst-step" data-istep="prep" data-i18n="inst_step_prep">Prepare</span>
+            <span class="inst-step" data-istep="java" data-i18n="inst_step_java">Java</span>
+            <span class="inst-step" data-istep="game" data-i18n="inst_step_game">Game files</span>
+            <span class="inst-step" data-istep="assets" data-i18n="inst_step_assets">Libraries &amp; Assets</span>
+            <span class="inst-step" data-istep="loader" data-i18n="inst_step_loader">Mod loader</span>
+          </div>
+
+          <div class="splash-foot">
+            <div class="splash-prog-head">
+              <span class="splash-status"><i class="splash-dot" id="instDot"></i><span id="instStageText">Preparing…</span></span>
+              <span class="splash-pct" id="instPct">0%</span>
+            </div>
+            <div class="splash-track"><div class="splash-fill" id="instFill" style="width:0%"></div></div>
+            <div class="splash-sub">
+              <span id="instMetrics">-</span>
+              <span class="splash-err-acts" id="instErrActs" hidden>
+                <button type="button" class="splash-act-btn" id="instRetry" data-i18n="setup_retry">Retry</button>
+                <button type="button" class="splash-act-btn ghost" id="instErrClose" data-i18n="win_close">Close</button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </main>
+  </div>
+  <div class="statusbar">
+    <span class="status-text" id="statusText" data-i18n="status_ready">Ready</span>
+    <div class="track"><div class="fill" id="barFill" style="width:0%"></div></div>
+    <span class="pct" id="barPct"></span>
+    <button type="button" class="status-perf-chip" id="statusPerfChip" hidden title="RimeBridge live telemetry">
+      <i aria-hidden="true"></i>
+      <span id="statusPerfText">-</span>
+    </button>
+    <button class="status-log-btn" id="statusLogBtn" title="View latest Minecraft log" aria-label="View game log" data-i18n-title="status_log_tip" data-i18n-aria="status_log_tip">
+      <span data-icon="terminal" data-icon-size="13"></span><span data-i18n="btn_log">Log</span>
+    </button>
+    <span class="app-ver" id="appVer" title="RimeLauncher">v0.2.2-beta</span>
+  </div>
+  <div class="overlay" id="setupOverlay">
+    <div class="splash-win" id="splashWin">
+      <div class="splash-art" aria-hidden="true"></div>
+      <div class="splash-top" data-tauri-drag-region>
+        <div class="splash-top-left">
+          <span class="splash-ver-pill" id="splashVerPill">v0.2.2-beta</span>
+          <div class="dropdown splash-lang-dd" id="splashLangDd">
+            <button type="button" class="splash-lang-btn" id="splashLangBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span id="splashLangCur"></span>
+              <span class="chev" data-icon="chevronDown" data-icon-size="11"></span>
+            </button>
+            <div class="menu down splash-lang-menu" id="splashLangMenu" role="listbox">
+              <div class="menu-list" id="splashLangList"></div>
+            </div>
+          </div>
+        </div>
+        <div class="splash-win-btns">
+          <button type="button" id="splashMin" aria-label="Minimize" data-i18n-aria="win_min"><span data-icon="minimize" data-icon-size="11"></span></button>
+          <button type="button" class="close" id="splashClose" aria-label="Close" data-i18n-aria="win_close"><span data-icon="close" data-icon-size="11"></span></button>
+        </div>
+      </div>
+
+      <div class="splash-center" data-tauri-drag-region>
+        <div class="splash-logo-orb" data-tauri-drag-region>
+          <img src="/logo.png" alt="RimeLauncher">
+        </div>
+        <div class="splash-wordmark" data-tauri-drag-region>Rime<span>Launcher</span></div>
+      </div>
+
+      <div class="splash-foot">
+        <div class="splash-prog-head">
+          <span class="splash-status"><i class="splash-dot" id="splashDot"></i><span id="splashStatus" data-i18n="splash_checking">Checking game folders &amp; tuning memory…</span></span>
+          <span class="splash-pct" id="splashPct">0%</span>
+        </div>
+        <div class="splash-track"><div class="splash-fill" id="splashFill" style="width:0%"></div></div>
+        <div class="splash-sub">
+          <span id="splashMetrics">-</span>
+          <span id="splashHint"></span>
+          <span class="splash-err-acts" id="splashErrActs" hidden>
+            <button type="button" class="splash-act-btn" id="splashRetry" data-i18n="setup_retry">Retry</button>
+            <button type="button" class="splash-act-btn ghost" id="splashSkip" data-i18n="btn_continue">Continue</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

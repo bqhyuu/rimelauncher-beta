@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=RimeLauncher
+Comment=Minecraft launcher for Vanilla, Fabric, Quilt, Forge and NeoForge
+Exec=rimelauncher
+Icon=rimelauncher
+Terminal=false
+Type=Application
+Categories=Game;
+StartupWMClass=rimelauncher
