@@ -13,7 +13,7 @@
 
 - Play Vanilla, Fabric, Quilt, Forge and NeoForge
 - Pick a specific loader build before installing (recommended or beta)
-- Automatic Eclipse Temurin Java setup (8 / 17 / 21)
+- Automatic Eclipse Temurin Java setup (8 / 17 / 21+)
 - Local mods, resource packs and shader management
 - Server list with ping
 - Skins, capes and wallpapers built in
