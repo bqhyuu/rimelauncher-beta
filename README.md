@@ -1,11 +1,9 @@
 <div align="center">
-  <img src="https://rimelauncher.com" alt="RimeLauncher Logo" width="110" />
+  <img src="public/logo.png" alt="RimeLauncher" width="110" />
   <h1>RimeLauncher</h1>
   <p>Desktop Minecraft launcher built with Rust, Tauri 2 and TypeScript. Runs on Linux, Windows and macOS.</p>
   <p>
-    <a href="https://rimelauncher.com">
-      <img src="https://shields.io" alt="Official Website" />
-    </a>
+    <strong><a href="https://rimelauncher.com">Official Website: rimelauncher.com</a></strong>
   </p>
 </div>
 
